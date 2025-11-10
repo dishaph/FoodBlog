@@ -1,0 +1,26 @@
+.error-boundary {
+  text-align: center;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 10px;
+  background-color: #ffecec;
+  color: #b30000;
+  border: 1px solid #ff9999;
+  max-width: 600px;
+}
+.error-boundary h2 {
+  margin-bottom: 0.5rem;
+}
+.error-boundary button {
+  margin-top: 1rem;
+  background: #b30000;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.error-boundary button:hover {
+  background: #ff4d4d;
+}/*# sourceMappingURL=ErrorBoundary.css.map */

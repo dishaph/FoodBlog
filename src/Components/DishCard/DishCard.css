@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500&display=swap");
+.card-container {
+  min-width: 345px;
+  min-height: 465px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease-in-out;
+  overflow: hidden;
+  border: 1px solid rgb(252.5, 252.5, 252.5);
+}
+.card-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.card-container .MuiCardHeader-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: #3E2C1C;
+}
+.card-container .MuiCardHeader-subheader {
+  font-size: 13px;
+  color: #b0b0b0;
+}
+.card-container .MuiCardMedia-root {
+  border-bottom: 1px solid white;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.card-container .MuiCardContent-root {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #3E2C1C;
+  padding-bottom: 0;
+}
+.card-container .MuiCardActions-root {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+.card-container button {
+  text-transform: capitalize;
+  font-weight: 600;
+  font-size: 13px;
+  color: #075f6a;
+  border-radius: 12px;
+}
+.card-container .favorite-icon {
+  color: #075f6a !important;
+  transition: 0.2s;
+}
+.card-container .favorite-icon:hover {
+  transform: scale(1.2);
+}
+.card-container .rating-stars {
+  color: #ffc107 !important;
+}/*# sourceMappingURL=DishCard.css.map */

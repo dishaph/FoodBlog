@@ -1,0 +1,33 @@
+@import '../../Style/variables';
+
+.header{
+    background-color: $primary;
+    color: $text-primary;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    nav {
+        display: flex;
+        gap: 1.5rem;
+        
+        a {
+        font-weight: 500;
+        color: $text-secondary;
+        text-decoration: none;
+        &.active {
+        border-bottom: 2px solid var(--secondary);
+        padding-bottom: 2px;
+        }
+        }
+        }
+
+        button{
+            background-color: $primary;
+        }
+        
+}

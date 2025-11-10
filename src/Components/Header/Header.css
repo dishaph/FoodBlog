@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500&display=swap");
+.header {
+  background-color: #b83a00;
+  color: #3E2C1C;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.header nav a {
+  font-weight: 500;
+  color: #ffe3d0;
+  text-decoration: none;
+}
+.header nav a.active {
+  border-bottom: 2px solid var(--secondary);
+  padding-bottom: 2px;
+}
+.header button {
+  background-color: #b83a00;
+}/*# sourceMappingURL=Header.css.map */

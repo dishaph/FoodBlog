@@ -1,0 +1,60 @@
+.topBox h1 {
+  margin-bottom: 20px;
+}
+@media screen and (max-width: 1400px) {
+  .topBox h1 {
+    font-size: 24px;
+  }
+}
+.topBox .list .listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.topBox .list .listItem .user {
+  display: flex;
+  gap: 20px;
+}
+.topBox .list .listItem .user img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+@media screen and (max-width: 1400px) {
+  .topBox .list .listItem .user img {
+    display: none;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .topBox .list .listItem .user img {
+    display: block;
+  }
+}
+.topBox .list .listItem .user .dishTexts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.topBox .list .listItem .user .dishTexts .dishtitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+.topBox .list .listItem .user .dishTexts .username {
+  font-size: 12px;
+}
+@media screen and (max-width: 1400px) {
+  .topBox .list .listItem .user .dishTexts .username {
+    display: none;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .topBox .list .listItem .user .dishTexts .username {
+    display: block;
+  }
+}
+.topBox .list .listItem .amount {
+  font-weight: 500;
+}/*# sourceMappingURL=TopBox.css.map */

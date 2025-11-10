@@ -1,0 +1,82 @@
+@import '../../Style/variables';
+
+.signup-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: $radius;
+  border: 1px solid $borders;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  h2 {
+    text-align: center;
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+
+  .signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  input,
+  textarea {
+    padding: 12px;
+    border: 1px solid $borders;
+    border-radius: $radius;
+    font-size: 14px;
+    transition: 0.3s;
+
+    &:focus {
+      border-color: $secondary;
+      outline: none;
+    }
+  }
+
+  .preference-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); // 3 per row
+    gap: 10px 15px; // row gap & column gap
+    margin-bottom: 10px;
+  
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+  
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+  .btn {
+    background-color: $secondary;
+    padding: 12px;
+    border: none;
+    border-radius: $radius;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+
+    &:hover {
+      background-color: darken($secondary, 5%);
+    }
+  }
+
+  .error {
+    color: #dc3545;
+    font-size: 13px;
+  }
+}

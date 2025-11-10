@@ -1,0 +1,74 @@
+/*Global Theme Variables */
+:root {
+  /* Brand Colors */
+  --primary: #b83a00;
+  --secondary: #075f6a;
+  --background: #f5ede7;
+  --text-primary: #3E2C1C;
+  --border-light: #e3e3e3;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Layout */
+  --border-radius: 12px;
+
+  font-family: var(--font-body);
+  line-height: 1.6;
+  font-weight: 400;
+
+  background-color: var(--background);
+  color: var(--text-primary);
+  background-image: url('../src/assets/final.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Links */
+a {
+  font-weight: 500;
+  color: var(--primary);
+  /* text-decoration: none; */
+}
+a:hover {
+  opacity: 0.85;
+}
+
+/* Layout reset */
+body {
+  margin: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  display: block;
+}
+
+/* Headings use brand font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Default Button Style */
+button {
+  padding: 0.65em 1.4em;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  background-color: var(--secondary);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}

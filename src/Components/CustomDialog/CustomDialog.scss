@@ -1,0 +1,45 @@
+@import '../../Style/variables';
+
+.custom-dialog {
+  .MuiDialog-paper {
+    padding: 20px;
+    border-radius: $radius;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    width: 420px;
+    max-width: 90%;
+    max-height: 650px;
+  }
+
+  .dialog-title {
+    font-family: $font-heading;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-align: center;
+    color: $text-primary;
+  }
+
+  .dialog-content {
+    font-family: $font-body;
+    font-size: 13px;
+    color: $text-primary;
+  }
+
+
+  .dialog-actions {
+
+    .dialog-button {
+        background: $secondary !important;
+        padding: 6px;
+        border: none;
+        color: #fff;
+        // border-radius: $radius;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .confirm-btn {
+        background: $secondary;
+        color: #fff;
+      }
+  }
+}

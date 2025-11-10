@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500&display=swap");
+.add-dish-container {
+  max-width: 600px;
+  margin: 20px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.add-dish-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.add-dish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.add-dish-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.add-dish-form .form-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.add-dish-form .form-group input,
+.add-dish-form .form-group textarea {
+  padding: 10px;
+  border: 1px solid #E3E3E3;
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+.add-dish-form .form-group input:focus,
+.add-dish-form .form-group textarea:focus {
+  border-color: #075f6a;
+}
+.add-dish-form .form-group textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.add-dish-form .image-preview {
+  text-align: center;
+}
+.add-dish-form .image-preview img {
+  width: 100%;
+  max-height: 200px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+.add-dish-form .categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.add-dish-form .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.add-dish-form .btn {
+  background: #075f6a;
+  padding: 12px;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.add-dish-form .btn:hover {
+  background: #075f6a;
+}/*# sourceMappingURL=AddDish.css.map */

@@ -1,0 +1,51 @@
+@import '../../Style/variables';
+
+.ratingsPage {
+    padding: 20px;
+  
+    h1 {
+      margin-bottom: 20px;
+    }
+  }
+  
+  .ratingsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+  
+    th,
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
+  
+    th {
+      background: $secondary;
+      color: #fff;
+      font-weight: 600;
+    }
+  
+    tr:hover {
+      background: #f2e8ff;
+      transition: 0.2s ease;
+    }
+  }
+  
+  /*   Rating Stars Styling */
+  .ratingStars {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffb400; // Gold star color 🟡
+  }
+  
+  /*   No Ratings Message */
+  .ratingsTable td[colspan="4"] {
+    text-align: center !important;
+    font-style: italic;
+    color: #555;
+  }
+  

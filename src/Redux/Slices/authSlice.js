@@ -1,7 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const storedUser = JSON.parse(sessionStorage.getItem("activeUser"));
-
 const authSlice = createSlice({
   name: "auth",
   initialState: {

@@ -1,15 +1,14 @@
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import "./Header.scss";
 import { useSelector, useDispatch } from "react-redux";
+
 import { logout } from "../../Redux/Slices/AuthSlice";
+import "./Header.scss";
 
 function Header() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
   const { isLoggedIn, user } = useSelector((state) => state.auth);
-
   const isAdmin = user?.role === "admin";
 
   return (

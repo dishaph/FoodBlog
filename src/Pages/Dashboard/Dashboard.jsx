@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
-import DishCard from "../../Components/DishCard/DishCard";
 import { Grid, TextField, Chip, Menu, MenuItem, Box } from "@mui/material";
+
+import DishCard from "../../Components/DishCard/DishCard";
 import "./Dashboard.scss";
 
 const Dashboard = () => {
@@ -18,7 +19,6 @@ const Dashboard = () => {
   const openSortMenu = (e) => setSortAnchor(e.currentTarget);
   const closeSortMenu = () => setSortAnchor(null);
 
-  //filtered catalogue as per user preference
   const filteredByPreference =
   activeUser?.role === "admin"
     ? dishes
@@ -37,7 +37,6 @@ const Dashboard = () => {
 
     const matchesCategory =
       selectedCategory ? dish.categories?.includes(selectedCategory) : true;
-
     return matchesSearch && matchesCategory;
   });
 
@@ -50,7 +49,6 @@ const Dashboard = () => {
       (a, b) => (b.averageRating || 0) - (a.averageRating || 0)
     );
   }
-  console.log("dish rendered")
 
   return (
     <div className="dashboard-container">

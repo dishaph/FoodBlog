@@ -1,19 +1,17 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import "./TopBox.scss";
 import FavoriteIcon from "@mui/icons-material/Favorite";
+import "./TopBox.scss";
 
 const TopBox = () => {
   const dishes = useSelector((state) => state.dishes.list);
   const favorites = useSelector((state) => state.favorites.items);
-
   const favoriteCounts = {};
   Object.values(favorites).forEach((userFavList) => {
     userFavList.forEach((dishId) => {
       favoriteCounts[dishId] = (favoriteCounts[dishId] || 0) + 1;
     });
   });
-
   const topLikedDishes = [...dishes]
     .map((dish) => ({
       ...dish,
@@ -37,14 +35,7 @@ const TopBox = () => {
             </div>
 
             <span className="amount">
-              <FavoriteIcon
-                style={{
-                  color: "crimson",
-                  marginRight: "5px",
-                  fontSize: "22px",
-                  verticalAlign: "middle",
-                }}
-              />
+              <FavoriteIcon style={{ color: "crimson", marginRight: "5px", fontSize: "22px", verticalAlign: "middle", }} />
               {dish.likes}
             </span>
           </div>

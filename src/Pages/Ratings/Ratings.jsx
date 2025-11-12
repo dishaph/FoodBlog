@@ -1,22 +1,20 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import "./Ratings.scss";
 import StarIcon from "@mui/icons-material/Star";
+
+import "./Ratings.scss";
 
 const Ratings = () => {
   const users = useSelector((state) => state.users.list);
   const dishes = useSelector((state) => state.dishes.list);
-
-  // Flat ratings with correct name + id
   const ratingsData = dishes.flatMap((dish) =>
     dish.ratings?.map((r) => ({
       dishName: dish.title || "Unnamed Dish",
-      userId: r.userId, //  lookup by id
+      userId: r.userId, 
       rating: r.value,
     })) || []
   );
 
-  //  Get username from stored users using id
   const getUserDetails = (userId) => {
     const user = users.find((u) => u.id === userId);
     return {
@@ -28,7 +26,6 @@ const Ratings = () => {
   return (
     <div className="ratingsPage">
       <h1>Ratings</h1>
-
       <table className="ratingsTable">
         <thead>
           <tr>
@@ -38,7 +35,6 @@ const Ratings = () => {
             <th>Rating <StarIcon style={{ color: "gold", fontSize: "28px", verticalAlign: "middle" }} /></th>
           </tr>
         </thead>
-
         <tbody>
           {ratingsData.length === 0 ? (
             <tr>
@@ -64,5 +60,4 @@ const Ratings = () => {
     </div>
   );
 };
-
 export default Ratings;

@@ -10,33 +10,23 @@ import Typography from "@mui/material/Typography";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorder from "@mui/icons-material/FavoriteBorder";
 import StarIcon from "@mui/icons-material/Star";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+import DeleteIcon from '@mui/icons-material/Delete';
 import Button from "@mui/material/Button";
 import Rating from "@mui/material/Rating";
-import { useDispatch, useSelector } from "react-redux";
-import { toggleFavorite } from "../../Redux/Slices/favoritesSlice";
+import { useDispatch } from "react-redux";
+
 import { deleteDish } from "../../Redux/Slices/DishSlice";
 import { rateDish } from "../../Redux/Slices/DishSlice";
+import { useFavorites } from "../../Hooks/useFavorites";
 import CustomDialog from "../CustomDialog/CustomDialog";
 import "./DishCard.scss";
-import { useFavorites } from "../../Hooks/useFavorites";
-import DeleteIcon from '@mui/icons-material/Delete';
 
 function DishCard({ dish }) {
     const dispatch = useDispatch();
-    console.log("dish rendered",dish)
-    //const user = useSelector((state) => state.auth.user);
-
     const { isFavorited, handleToggleFavorite, user } = useFavorites(dish.id);
-
-
-    //Ratings lookup
     const userRating = dish.ratings?.find(r => r.userId === user?.id)?.value || 0;
     const avgRating = dish.averageRating?.toFixed(1) || "0.0";
-
     const [rating, setRating] = React.useState(userRating);
-
-
     const handleRatingSubmit = () => {
         if (!user) {
             alert("Please login to rate!");
@@ -45,8 +35,6 @@ function DishCard({ dish }) {
         dispatch(rateDish({ userId: user.id, dishId: dish.id, rating }));
         setRatingDialog(false);
     };
-
-    // Dialog Controls
     const [ratingDialog, setRatingDialog] = React.useState(false);
     const [deleteDialog, setDeleteDialog] = React.useState(false);
     const [recipeDialog, setRecipeDialog] = React.useState(false);
@@ -91,12 +79,10 @@ function DishCard({ dish }) {
                 </CardContent>
 
                 <CardActions disableSpacing>
-                    {/* Favorite */}
                     <IconButton onClick={handleToggleFavorite}>
                         {isFavorited ? <FavoriteIcon sx={{ color: "red" }} /> : <FavoriteBorder />}
                     </IconButton>
 
-                    {/* Rating */}
                     <IconButton onClick={() => setRatingDialog(true)}>
                         <StarIcon sx={{ color: "#FFD700" }} />
                     </IconButton>
@@ -104,59 +90,30 @@ function DishCard({ dish }) {
                         {(userRating > 0 ? avgRating : dish.averageRating || "")}/5
                     </Typography>
 
-                    {/* View Recipe */}
-                    <Button sx={{ marginLeft: "auto" }} onClick={() => setRecipeDialog(true)}>
-                        View Recipe
-                    </Button>
+                    <Button sx={{ marginLeft: "auto" }} onClick={() => setRecipeDialog(true)}> View Recipe </Button>
                 </CardActions>
             </Card>
 
-            {/* Rating Dialog */}
-            <CustomDialog open={ratingDialog}
-                title="Rate this Dish"
-                onClose={() => setRatingDialog(false)}
-                onConfirm={handleRatingSubmit}
-                confirmText="Submit Rating"
-            >
-                <Rating
-                    value={rating}
-                    onChange={(e, newValue) => setRating(newValue)}
-                    size="large"
-                />
+            <CustomDialog open={ratingDialog} title="Rate this Dish" onClose={() => setRatingDialog(false)} onConfirm={handleRatingSubmit} confirmText="Submit Rating" >
+                <Rating value={rating} onChange={(e, newValue) => setRating(newValue)} size="large" />
             </CustomDialog>
 
-            {/* Delete Dialog */}
-            <CustomDialog
-                open={deleteDialog}
-                title="Delete Dish"
-                onClose={() => setDeleteDialog(false)}
+            <CustomDialog open={deleteDialog} title="Delete Dish" onClose={() => setDeleteDialog(false)}
                 onConfirm={() => {
                     dispatch(deleteDish(dish.id));
                     setDeleteDialog(false);
                 }}
-                confirmText="Delete"
-            >
+                confirmText="Delete" >
                 Are you sure you want to delete <strong>{dish.title}</strong>?
             </CustomDialog>
 
-            {/* Recipe Dialog (with no actions) */}
-            <CustomDialog
-                open={recipeDialog}
-                title={dish.title}
-                onClose={() => setRecipeDialog(false)}
-                hideActions
-            >
+            <CustomDialog open={recipeDialog} title={dish.title} onClose={() => setRecipeDialog(false)} hideActions >
                 <Typography sx={{ whiteSpace: "pre-line" }}>
                     {dish.recipe}
                 </Typography>
             </CustomDialog>
-            {/* Access denied if not creator dialog */}
-            <CustomDialog
-                open={noRightsDialog}
-                title="Access Denied"
-                onClose={() => setNoRightsDialog(false)}
-                hideActions
-            >
+
+            <CustomDialog open={noRightsDialog} title="Access Denied" onClose={() => setNoRightsDialog(false)} hideActions >
                 <Typography color="error" sx={{ textAlign: "center", fontWeight: 600 }}>
                     You do not have rights to delete this post!
                 </Typography>
@@ -164,5 +121,4 @@ function DishCard({ dish }) {
         </>
     );
 }
-//prevent it from re-rendering if its props (dish) haven't changed, even if its parent (Dashboard) re-renders.
 export default React.memo(DishCard);

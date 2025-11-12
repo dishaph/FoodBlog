@@ -1,17 +1,14 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import DishCard from "../../Components/DishCard/DishCard";
 import { Grid } from "@mui/material";
+
+import DishCard from "../../Components/DishCard/DishCard";
 
 const FavoritesPage = () => {
   const { user } = useSelector((state) => state.auth);
   const dishes = useSelector((state) => state.dishes.list);
   const allFavorites = useSelector((state) => state.favorites.items);
-
-  //logged-in user's favorites
   const favoriteIds = allFavorites[user?.id] || [];
-
-  // Filter dish objects for those IDs
   const favoriteDishes = dishes.filter((dish) =>
     favoriteIds.includes(dish.id)
   );
@@ -19,7 +16,6 @@ const FavoritesPage = () => {
   return (
     <div style={{ padding: "20px" }}>
       <h2>Your Favorite Recipes</h2>
-
       {favoriteDishes.length === 0 ? (
         <p>No favorites added yet!</p>
       ) : (
@@ -34,5 +30,4 @@ const FavoritesPage = () => {
     </div>
   );
 };
-
 export default FavoritesPage;

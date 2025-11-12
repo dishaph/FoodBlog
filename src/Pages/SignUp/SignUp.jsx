@@ -3,6 +3,7 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
+
 import { registerUser } from "../../Redux/Slices/UsersSlice";
 import { login } from "../../Redux/Slices/AuthSlice";
 import "./SignUp.scss";
@@ -10,9 +11,7 @@ import "./SignUp.scss";
 const SignUp = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-
     const Categories = ["Indian", "Chinese", "Italian", "Mexican", "Dessert"];
-
     const validationSchema = Yup.object({
         firstName: Yup.string()
             .min(2, "Too Short!")
@@ -34,36 +33,23 @@ const SignUp = () => {
     });
 
     const initialValues = {
-        firstName: "",
-        lastName: "",
-        email: "",
-        password: "",
-        preferredCategories: [],
-    };
-
+        firstName: "", lastName: "", email: "", password: "", preferredCategories: [], };
     const handleSubmit = (values) => {
         const newUser = {
-            id: Date.now().toString(),
-            ...values,
-            role: "user",
-            favourites: [],
-        };
+            id: Date.now().toString(), ...values, role: "user", favourites: [], };
 
-        dispatch(registerUser(newUser));   // add to redux + localStorage
-        dispatch(login(newUser));         // login & set activeUser in sessionStorage
-
+        dispatch(registerUser(newUser)); 
+        dispatch(login(newUser));         
         navigate("/");
     };
 
     return (
         <div className="signup-container">
             <h2>Create Account</h2>
-
             <Formik
                 initialValues={initialValues}
                 validationSchema={validationSchema}
-                onSubmit={handleSubmit}
-            >
+                onSubmit={handleSubmit} >
                 <Form className="signup-form">
                     <label>First Name</label>
                     <Field name="firstName" />
@@ -90,12 +76,7 @@ const SignUp = () => {
                             </label>
                         ))}
                     </div>
-                    <ErrorMessage
-                        component="p"
-                        className="error"
-                        name="preferredCategories"
-                    />
-
+                    <ErrorMessage component="p" className="error" name="preferredCategories" />
                     <button type="submit">Sign Up</button>
                     <Link to="/login">Already have an account?</Link>
                 </Form>
@@ -103,5 +84,4 @@ const SignUp = () => {
         </div>
     );
 };
-
 export default SignUp;

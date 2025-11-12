@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import "./ChatBox.scss";
 import { Line, LineChart, ResponsiveContainer, Tooltip } from "recharts";
 
-const ChartBox = ({ color, icon, title, number, percentage, chartData, linkTo, dataKey }) => {
+const ChartBox = ({ color, icon, title, number, chartData, linkTo, dataKey }) => {
   return (
     <div className="chartBox">
       <div className="boxInfo">
@@ -26,13 +26,7 @@ const ChartBox = ({ color, icon, title, number, percentage, chartData, linkTo, d
                 labelStyle={{ display: "none" }}
                 position={{ x: 10, y: 70 }}
               />
-              <Line
-                type="monotone"
-                dataKey={dataKey}
-                stroke={color}
-                strokeWidth={2}
-                dot={false}
-              />
+              <Line type="monotone" dataKey={dataKey} stroke={color} strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>

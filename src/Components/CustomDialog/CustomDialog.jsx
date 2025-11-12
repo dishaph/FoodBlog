@@ -1,13 +1,7 @@
 import React from "react";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Button,
-  IconButton
-} from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, IconButton} from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+
 import "./CustomDialog.scss";
 
 const CustomDialog = ({ open, title, children, onClose, onConfirm, confirmText }) => {
@@ -15,15 +9,7 @@ const CustomDialog = ({ open, title, children, onClose, onConfirm, confirmText }
     <Dialog   className="custom-dialog" open={open} onClose={onClose} fullWidth maxWidth="sm">
       <DialogTitle className="dialog-title" sx={{ m: 0, p: 2 }}>
         {title}
-        <IconButton
-          aria-label="close"
-          onClick={onClose}
-          sx={{
-            position: "absolute",
-            right: 8,
-            top: 8,
-          }}
-        >
+        <IconButton aria-label="close" onClick={onClose} sx={{ position: "absolute", right: 8, top: 8, }}>
           <CloseIcon />
         </IconButton>
       </DialogTitle>
@@ -43,5 +29,4 @@ const CustomDialog = ({ open, title, children, onClose, onConfirm, confirmText }
     </Dialog>
   );
 };
-
 export default CustomDialog;

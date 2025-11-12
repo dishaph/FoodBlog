@@ -1,4 +1,5 @@
 import React from "react";
+
 import "./ErrorBoundary.scss";
 
 class ErrorBoundary extends React.Component {
@@ -30,9 +31,7 @@ class ErrorBoundary extends React.Component {
         </div>
       );
     }
-
     return this.props.children;
   }
 }
-
 export default ErrorBoundary;

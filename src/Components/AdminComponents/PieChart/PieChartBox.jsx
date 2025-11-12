@@ -4,21 +4,12 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import "./PieChartBox.scss";
 
 const Categories = ["Indian", "Chinese", "Italian", "Mexican", "Dessert"];
-
-const categoryColors = {
-  Indian: "#0088FE",
-  Chinese: "#00C49F",
-  Italian: "#FFBB28",
-  Mexican: "#FF8042",
-  Dessert: "#A28FFF",
-};
-
+const categoryColors = { Indian: "#0088FE", Chinese: "#00C49F", Italian: "#FFBB28", Mexican: "#FF8042", Dessert: "#A28FFF"};
 const PieChartBox = () => {
   const dishes = useSelector((state) => state.dishes.list);
   const [chartData, setChartData] = useState([]);
 
   useEffect(() => {
-    // Initialize counts for each category to zero
     const categoryCounts = Categories.reduce((acc, cat) => {
       acc[cat] = 0;
       return acc;
@@ -31,10 +22,7 @@ const PieChartBox = () => {
             categoryCounts[cat]++;
           }
         });
-      } else {
-        // If categories field exists but is not array, just ignore or log
-        console.warn("Dish categories field is not an array:", dish);
-      }
+      } 
     });
 
     const data = Categories.map((cat) => ({

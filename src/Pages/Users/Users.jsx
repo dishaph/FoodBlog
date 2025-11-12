@@ -1,12 +1,12 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
+
 import { makeAdmin } from "../../Redux/Slices/UsersSlice";
 import "./Users.scss";
 
 const Users = () => {
   const dispatch = useDispatch();
   const users = useSelector((state) => state.users.list);
-
   const handleMakeAdmin = (id) => {
     dispatch(makeAdmin(id));
   };
@@ -35,19 +35,13 @@ const Users = () => {
               <td className={user.role === "admin" ? "adminRole" : "userRole"}>
                 {user.role}
               </td>
-
               <td>
                 {user.role === "admin" ? (
                   <button className="adminDoneBtn" disabled>
                     Admin
                   </button>
                 ) : (
-                  <button
-                    className="makeAdminBtn"
-                    onClick={() => handleMakeAdmin(user.id)}
-                  >
-                    Make Admin
-                  </button>
+                  <button className="makeAdminBtn" onClick={() => handleMakeAdmin(user.id)} > Make Admin </button>
                 )}
               </td>
             </tr>

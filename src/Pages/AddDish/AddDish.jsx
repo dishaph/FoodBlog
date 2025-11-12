@@ -1,20 +1,19 @@
 import React, { useState } from "react";
-import "./AddDish.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { addDish } from "../../Redux/Slices/DishSlice";
 import { useNavigate } from "react-router-dom";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 
+import "./AddDish.scss";
+
 const AddDish = () => {
   const [preview, setPreview] = useState(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { user } = useSelector((state) => state.auth);
-
   const Categories = ["Indian", "Chinese", "Italian", "Mexican", "Dessert"];
 
-  // ✅ Validation Schema using Yup
   const validationSchema = Yup.object({
     title: Yup.string().required("Title is required"),
     summary: Yup.string()
@@ -30,7 +29,6 @@ const AddDish = () => {
   const handleImageChange = (e, setFieldValue) => {
     const file = e.target.files[0];
     if (!file) return;
-
     const reader = new FileReader();
     reader.onloadend = () => {
       setFieldValue("image", reader.result);
@@ -78,7 +76,6 @@ const AddDish = () => {
       >
         {({ values, setFieldValue }) => (
           <Form className="add-dish-form">
-            {/* Title */}
             <div className="form-group">
               <label>Title:</label>
               <Field type="text" name="title" />
@@ -89,7 +86,6 @@ const AddDish = () => {
               />
             </div>
 
-            {/* Summary */}
             <div className="form-group">
               <label>Summary:</label>
               <Field as="textarea" name="summary" />
@@ -103,7 +99,6 @@ const AddDish = () => {
               />
             </div>
 
-            {/* Recipe */}
             <div className="form-group">
               <label>Recipe:</label>
               <Field as="textarea" name="recipe" />
@@ -114,7 +109,6 @@ const AddDish = () => {
               />
             </div>
 
-            {/* Categories */}
             <div className="form-group">
               <label>Select Categories:</label>
               <div className="categories-grid">
@@ -150,7 +144,6 @@ const AddDish = () => {
               />
             </div>
 
-            {/* Image Upload */}
             <div className="form-group image-upload">
               <label>Dish Image:</label>
               <input
@@ -165,7 +158,6 @@ const AddDish = () => {
               />
             </div>
 
-            {/* Preview */}
             {preview && (
               <div className="image-preview">
                 <img src={preview} alt="Preview" />
@@ -181,5 +173,4 @@ const AddDish = () => {
     </div>
   );
 };
-
 export default AddDish;
